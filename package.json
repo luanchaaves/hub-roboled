@@ -8,6 +8,7 @@
     "apps/*"
   ],
   "scripts": {
+    "test": "npx tsx --test tests/**/*.test.ts",
     "build": "npm run build --workspaces",
     "dev:api": "npm run dev --workspace=@roboled/api",
     "dev:web": "npm run dev --workspace=@roboled/web",

@@ -22,8 +22,11 @@ declare global {
 export const authenticateUser = (req: Request, res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;
 
-  // Development / Demo auto-authentication fallback if no header is supplied
+  // Development / Demo auto-authentication fallback ONLY if not in production and explicitly enabled
   if (!authHeader) {
+    if (process.env.NODE_ENV === 'production' || process.env.STRICT_AUTH === 'true') {
+      return res.status(401).json({ error: 'Token de autenticação ausente' });
+    }
     req.user = {
       id: 'usr_admin_default',
       name: 'Administrador Robô LED',
@@ -63,7 +66,16 @@ export const requirePermission = (requiredPermission: string) => {
     const userRole = req.user.role;
     const permissions = ROLE_PERMISSIONS[userRole] || [];
 
-    if (permissions.includes('*') || permissions.includes(requiredPermission)) {
+    const hasAccess = permissions.some((p) => {
+      if (p === '*' || p === requiredPermission) return true;
+      if (p.endsWith(':*')) {
+        const prefix = p.slice(0, -1); // e.g. 'financeiro:'
+        return requiredPermission.startsWith(prefix);
+      }
+      return false;
+    });
+
+    if (hasAccess) {
       return next();
     }
 
