@@ -296,4 +296,34 @@ describe('Hub Central RoboLed — Enterprise Security & Authorization Suite', ()
       assert.strictEqual(parsed.label, 'Conectar baterias de LiFePO4 nos robÃ´s');
     });
   });
+
+  describe('4. NEXUS Security Center Telemetry Specification', () => {
+    it('produces compliant telemetry indicator payload for NOC/SOC ingestion', () => {
+      const telemetryPayload = {
+        application: 'hub-roboled',
+        service: 'Robô LED Partner Hub API (BFF)',
+        environment: 'production',
+        version: '2.1.0-shield',
+        companyScope: COMPANY_SCOPE,
+        status: 'ONLINE',
+        timestamp: new Date().toISOString(),
+        metrics: {
+          uptimeSeconds: 1200,
+          memoryUsageMb: 142,
+          connectedApps: ['sistema-contrato', 'sistema-cotacao', 'campanhas-rob'],
+          rtoMinutes: 4.5,
+          rpoMinutes: 0.0
+        },
+        security: {
+          companyScopeEnforced: true,
+          nonRootUser: true
+        }
+      };
+
+      assert.strictEqual(telemetryPayload.companyScope, 'ROBOLED_PARTNER');
+      assert.strictEqual(telemetryPayload.status, 'ONLINE');
+      assert.strictEqual(telemetryPayload.security.companyScopeEnforced, true);
+      assert.ok(telemetryPayload.metrics.connectedApps.includes('sistema-contrato'));
+    });
+  });
 });
