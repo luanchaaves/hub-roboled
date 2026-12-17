@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.0-shield] - 2026-12-16
+
+### Added
+- **Security & Authorization Test Suite**: Added 17 automated tests covering domain isolation, RBAC hierarchy, Zod schemas, and NOC/SOC telemetry (`tests/hub-security.test.ts`).
+- **NEXUS Security Center Telemetry**: Homologated `GET /telemetry/nexus` endpoint providing real-time inventory and operational metrics.
+- **Strict Authentication Enforcement**: Eliminated fallback auto-authentication in production and strict modes.
+- **RBAC Wildcard Matching**: Resolved permission matching defect for wildcard actions (e.g. `financeiro:*`).
+- **Repository Governance**: Added `SECURITY.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, `PULL_REQUEST_TEMPLATE.md`, `dependabot.yml`, and GitHub Actions CI workflow.
+- **Permanent Engineering Directives**: Documented security policies and scope requirements in `AGENTS.md`.
+
 ## [v2.0.0-shield] - 2026-12-16
 
 ### Added

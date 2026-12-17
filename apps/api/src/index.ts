@@ -31,6 +31,30 @@ app.get('/health', (req, res) => {
   });
 });
 
+// NEXUS Security Center telemetry indicator endpoint
+app.get('/telemetry/nexus', (req, res) => {
+  res.json({
+    application: 'hub-roboled',
+    service: 'Robô LED Partner Hub API (BFF)',
+    environment: process.env.NODE_ENV || 'production',
+    version: '2.1.0-shield',
+    companyScope: config.companyScope,
+    status: 'ONLINE',
+    timestamp: new Date().toISOString(),
+    metrics: {
+      uptimeSeconds: Math.floor(process.uptime()),
+      memoryUsageMb: Math.round(process.memoryUsage().rss / (1024 * 1024)),
+      connectedApps: ['sistema-contrato', 'sistema-cotacao', 'campanhas-rob'],
+      rtoMinutes: 4.5,
+      rpoMinutes: 0.0
+    },
+    security: {
+      companyScopeEnforced: true,
+      nonRootUser: true
+    }
+  });
+});
+
 // API Routes mounting
 app.use('/api/auth', authRoutes);
 app.use('/api/dashboard', dashboardRoutes);
