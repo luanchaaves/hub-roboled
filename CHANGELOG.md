@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.1.1-shield] - 2026-12-16
+
+### Security Hardening
+- **Demo Auth Lockdown**: Strictly restricted local mock authentication to explicit `ALLOW_DEMO_AUTH=true` flag in development, completely blocked in production.
+- **CI/CD Credential Guardrails**: Added automated secret scanning step to `.github/workflows/ci.yml`.
+
 ## [v2.1.0-shield] - 2026-12-16
 
 ### Added

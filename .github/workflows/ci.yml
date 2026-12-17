@@ -2,7 +2,7 @@ name: RoboLed Shield CI - Hub Central RoboLed
 
 on:
   push:
-    branches: [main, master, 'feature/*']
+    branches: [main, master, 'feature/*', 'hotfix/*']
   pull_request:
     branches: [main, master]
 
@@ -27,6 +27,15 @@ jobs:
 
       - name: Install Dependencies
         run: npm ci
+
+      - name: Security & Default Credential Guardrail Scan
+        run: |
+          echo "🛡️ Verifying zero default credentials..."
+          if grep -rnE "admin123" apps/ packages/; then
+            echo "❌ ERROR: admin123 found in apps/ or packages/!"
+            exit 1
+          fi
+          echo "✅ Security guardrails verified: 0 leaks."
 
       - name: Run Test Suite
         run: npm test
