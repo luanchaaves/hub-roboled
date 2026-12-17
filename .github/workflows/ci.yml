@@ -31,8 +31,12 @@ jobs:
       - name: Security & Default Credential Guardrail Scan
         run: |
           echo "🛡️ Verifying zero default credentials..."
-          if grep -rnE "admin123" apps/ packages/; then
-            echo "❌ ERROR: admin123 found in apps/ or packages/!"
+          if grep -rnE -i "(password|passwd|senha|secret)[[:space:]]*[:=][[:space:]]*['\"](admin|admin123|password|123456|root|default|guest|demo)['\"]" apps/ packages/; then
+            echo "❌ ERROR: Insecure credential pattern found in apps/ or packages/!"
+            exit 1
+          fi
+          if grep -rnE "(admin123|Acesso Padrão)" apps/ packages/; then
+            echo "❌ ERROR: Insecure default credentials found in apps/ or packages/!"
             exit 1
           fi
           echo "✅ Security guardrails verified: 0 leaks."

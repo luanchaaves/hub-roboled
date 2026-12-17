@@ -22,15 +22,19 @@ declare global {
 export const authenticateUser = (req: Request, res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;
 
-  // Development auto-authentication fallback ONLY if explicitly allowed and NEVER in production
+  // Strict Production Guard: Demo/fallback authentication is strictly forbidden in production,
+  // regardless of environment flags, misconfigurations, or development settings.
   if (!authHeader) {
-    if (process.env.NODE_ENV === 'production' || process.env.ALLOW_DEMO_AUTH !== 'true') {
+    if (process.env.NODE_ENV === 'production') {
+      return res.status(401).json({ error: 'Token de autenticação obrigatório em produção' });
+    }
+    if (process.env.ALLOW_DEMO_AUTH !== 'true') {
       return res.status(401).json({ error: 'Token de autenticação ausente' });
     }
     req.user = {
-      id: 'usr_admin_default',
-      name: 'Administrador Robô LED',
-      email: 'admin@roboledpartner.com.br',
+      id: 'usr_dev_local',
+      name: 'Desenvolvedor Local',
+      email: 'dev@roboledpartner.com.br',
       role: UserRole.SUPER_ADMIN,
       scope: config.companyScope
     };
