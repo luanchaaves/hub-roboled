@@ -22,9 +22,9 @@ declare global {
 export const authenticateUser = (req: Request, res: Response, next: NextFunction) => {
   const authHeader = req.headers.authorization;
 
-  // Development / Demo auto-authentication fallback ONLY if not in production and explicitly enabled
+  // Development auto-authentication fallback ONLY if explicitly allowed and NEVER in production
   if (!authHeader) {
-    if (process.env.NODE_ENV === 'production' || process.env.STRICT_AUTH === 'true') {
+    if (process.env.NODE_ENV === 'production' || process.env.ALLOW_DEMO_AUTH !== 'true') {
       return res.status(401).json({ error: 'Token de autenticação ausente' });
     }
     req.user = {
